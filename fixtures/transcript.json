@@ -1,0 +1,33 @@
+{
+  "agent_session_id": "sess_zero_key_01",
+  "steps": [
+    {
+      "turn": 1,
+      "agent_thought": "I need telemetry data, but it's too large to load directly. I will request a lazy reference handle.",
+      "mcp_request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/call",
+        "params": {
+          "name": "fetch_large_dataset",
+          "arguments": {
+            "dataset_name": "prod_metrics_q4"
+          }
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "agent_thought": "Received lazy reference ref_dataset_99281 (45MB). Instead of downloading it, I will run a sandboxed code snippet to filter outliers.",
+      "mcp_request": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "sandbox/execute",
+        "params": {
+          "ref_id": "ref_dataset_99281",
+          "code_script": "filter(lambda x: x['metric'] > 90, dataset)"
+        }
+      }
+    }
+  ]
+}
